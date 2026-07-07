@@ -1,194 +1,135 @@
-Mail-Archiver | Email Archiving | Docker
+# Archiver-Docker
 
- Archiva emails de múltiples cuentas (IMAP, Microsoft 365, importa mbox/eml). Búsqueda full-text. Migraciones de mailbox. Retención automática. Multi-usuario. .NET + PostgreSQL. Open source. Self-hosted.
+Repositorio con `docker-compose.yml` y `README.md` para desplegar Mail-Archiver en Docker (en Español).
 
- ¿Qué es Mail-Archiver?
- Mail-Archiver es una solución web profesional para archivar, buscar y exportar emails de múltiples cuentas sin depender de servicios cloud. Es ideal para: liberar espacio en Gmail/Outlook, mantener backups organizados de emails antiguos, cumplir retención de emails, migraciones de mailbox entre proveedores.
+## ¿Qué es Mail-Archiver?
 
- Propuesta clave: Centraliza emails de múltiples cuentas en una BD local searchable. Sincronización automática. Retención policies (auto-delete después de X días). Migraciones sin pérdida. Búsqueda avanzada full-text. Multi-usuario con permisos granulares. Soporte IMAP, Microsoft 365 (MS Graph), y import mbox/EML. Auditoría completa (access logs).
+Mail-Archiver es una solución web profesional para archivar, buscar y exportar emails de múltiples cuentas sin depender de servicios cloud. Es ideal para liberar espacio en Gmail/Outlook, mantener backups organizados de emails antiguos, cumplir retención de emails y realizar migraciones de mailbox entre proveedores.
 
- Características principales: Sincronización de múltiples cuentas (IMAP, M365, import). Búsqueda avanzada full-text en emails + attachments. Migraciones de mailbox preservando estructura carpetas. Retención policies: auto-delete después de período configurable. Deduplicación de attachments. Reduce almacenamiento. Detecta duplicados (logos, firmas).
+## Características principales
 
- Sincronización checkpoint
- Resumible con rate limiting. Bandwidth tracking (2500MB/day limit detection).
+- Sincronización de múltiples cuentas (IMAP, Microsoft 365, import mbox/EML/ZIP)
+- Búsqueda full-text avanzada en emails y attachments
+- Migraciones de mailbox preservando estructura de carpetas
+- Políticas de retención (auto-delete después de X días)
+- Deduplicación de attachments
+- Soporte múltiples formatos: mbox, EML, ZIP
+- Restauración selectiva de emails a mailbox
+- Modo oscuro y diseño responsive
+- Multi-usuario con RBAC y OpenID Connect
+- Registro de actividad (login, búsquedas, exportaciones, sincronizaciones)
+- Código abierto bajo licencia MIT
 
- Restauración selectiva
- Restaura emails a mailbox. Formato original preservado.
+## Requisitos del sistema
 
- Multi-usuario RBAC
- Permisos granulares. OpenID Connect soportado.
+- Docker & Docker Compose
+- 2-4 GB RAM (.NET + PostgreSQL)
+- 20+ GB espacio en disco (depende del volumen de emails)
+- Puerto 5000 (default, configurable)
+- PostgreSQL (incluido en docker-compose)
+- **REVERSE PROXY CON HTTPS REQUERIDO** (Mail-Archiver no proporciona HTTPS nativo)
+- Credenciales IMAP/M365 para conectar cuentas
+- Navegador moderno
 
- Activity logging
- Login, búsquedas, exportaciones, synchronizations tracked.
+## 🚀 Cómo poner en marcha Mail-Archiver
 
- Dark mode + Responsive
- UI moderna. Desktop, tablet, móvil. Soporte multilingüe.
+### 1. Clonar este repositorio
 
- Exportación
- Export selectivo. Preserva headers. Múltiples formatos.
+```bash
+git clone https://github.com/JLalib/archiver-docker.git
+cd archiver-docker
+```
 
- Open source
- MIT. Auditable. Comunidad. Soporte extenso en docs.
+### 2. Revisar y ajustar el `docker-compose.yml` si es necesario
 
- Requisitos del sistema
+El archivo `docker-compose.yml` incluido está listo para usar. Asegúrate de cambiar las contraseñas por defecto (`change_me_securely_*`) por valores seguros antes de desplegar en producción.
 
- Docker & Docker Compose
- 2-4 GB RAM (.NET + PostgreSQL)
- 20+ GB espacio disco (depende volumen emails)
- Puerto 5000 (default, configurable)
- PostgreSQL (incluido en docker-compose)
- REVERSE PROXY CON HTTPS REQUERIDO (Mail-Archiver no proporciona HTTPS nativo)
- Credenciales IMAP/M365 para conectar cuentas
- Navegador moderno
+### 3. Iniciar los contenedores
 
- Importante: Mail-Archiver NO incluye HTTPS nativo. REQUIERE reverse proxy (Caddy, Nginx) para HTTPS en producción. Esto es CRÍTICO para seguridad.
-
- Instalación con Docker Compose
-
- Paso 1: Descargar y configurar docker-compose.yml
-
-
- Paso 2: Iniciar Mail-Archiver
- docker compose up -d
-
-docker compose logs -f mailarchiver
-
- Acceder (local, HTTP)
- http://localhost:5000 - Dashboard Mail-Archiver (solo local, sin HTTPS)
-
- Primer login
-
- Usuario: admin
- Contraseña: change_me_securely (la que setaste)
- CAMBIAR INMEDIATAMENTE a contraseña fuerte (12+ chars, mix mayús/minús/números/special)
-
- Primeros pasos
-
- 1. Cambiar contraseña admin
-
- Login con admin / contraseña
- Click profile → Change Password
- Contraseña fuerte nueva
- Save
-
- 2. Agregar primera cuenta de email (IMAP)
-
- Dashboard → "Mail Accounts" → "Add Account"
- Tipo: IMAP
- Email: tu@email.com
- Host IMAP: imap.gmail.com (o tu proveedor)
- Puerto: 993 (IMAPS, estándar)
- Username: tu@email.com
- Password: contraseña + app password (Gmail requiere)
- Timezone: Europa/Madrid
- Sync Interval: 1 hour (por defecto)
- Click "Save"
- Mail-Archiver inicia sync automático
-
- 3. Ver dashboard
-
- Dashboard muestra: emails totales, últimas sincronizaciones, uso BD
- Espera a que complete primer sync (puede tomar minutos/horas depende volumen)
-
- 4. Buscar emails
-
- Click "Search" en menú
- Busca por: from, to, subject, body
- Sintaxis avanzada: from:usuario@gmail.com subject:importante
- Resultados instantáneos (full-text indexed)
-
- 5. Exportar emails
-
- Selecciona emails de búsqueda
- Click "Export"
- Formato: mbox, EML, ZIP
- Descarga archivo
-
- 6. Migrar emails (entre mailboxes)
-
- Mail Accounts → select account source
- Click "Migration Tools"
- Selecciona target mailbox (otra cuenta IMAP/M365)
- Mail-Archiver copia emails preservando carpetas
-
- 7. Configurar retención (auto-delete)
-
- Mail Accounts → select account
- Retention Policy: "Delete from server after N days"
- Ej: 90 días. Después automáticamente borra de servidor original
- Copia local en Mail-Archiver persiste
-
- 8. Agregar más usuarios
-
- Settings → Users → Add User
- Asigna permisos (que accounts pueden ver)
- RBAC granular
-
- Casos de uso
-
- Liberación de espacio: Gmail tiene límite 15GB free. Archiva emails antiguos, borra de servidor, libera espacio.
- Migraciones: Cambio de proveedor email. Mail-Archiver copia todo a nuevo servidor sin pérdida.
- Compliance/Legal: Retener años. Searchable. Auditable. Cumple regulaciones (GDPR, etc).
- Consolidación multi-cuenta: 5 cuentas de email antiguas. Unifica en Mail-Archiver. Búsqueda centralizada.
- Backup profesional: Equipo empresarial. Backup emails críticos. Searchable offsite.
-
- HTTPS con Caddy (REQUERIDO para producción)
-
- Caddyfile
- mail.tudominio.com {
- reverse_proxy localhost:5000
-}
-
- Acceso remoto seguro
- https://mail.tudominio.com con HTTPS automático
-
- CRÍTICO: Mail-Archiver NO TIENE HTTPS NATIVO
- Siempre usa Caddy/Nginx como reverse proxy en frontal. NUNCA exponer puerto 5000 directamente a internet.
-
- Gestión y mantenimiento
-
- Ver logs
- docker compose logs -f mailarchiver
-
- Backup de BD (IMPORTANTE)
- docker compose down
-
-mkdir -p backups
-cp -r postgres-data backups/mailarchiver-backup-$(date +%Y%m%d-$H%M%S)/
-cp docker-compose.yml backups/mailarchiver-backup-$(date +%Y%m%d-$H%M%S)/
-
+```bash
 docker compose up -d
+```
 
- Restore de backup
- docker compose down
-rm -rf postgres-data
-cp -r backups/mailarchiver-backup-YYYYMMDD-hhmmss/postgres-data .
-docker compose up -d
+### 3. Verificar que los contenedores estén en ejecución
 
- Reiniciar
- docker compose restart
+```bash
+docker ps
+# Deberías ver los contenedores mailarchiver y postgres
+```
 
- Actualizar a versión más reciente
- docker compose pull
-docker compose up -d
+### 4. Acceder a la interfaz web
 
-docker compose logs mailarchiver
+Abre tu navegador y visita:
 
- Monitorear consumo
- docker stats mailarchiver postgres
+```
+http://localhost:5000
+```
 
- Mantenimiento BD (vacuum/analyze)
- docker compose exec postgres vacuumdb -U mailuser MailArchiver
+> **Nota importante:** Mail-Archiver no incluye HTTPS nativo. Para acceso seguro en producción, necesitas colocar un reverse proxy (como Caddy o Nginx) delante del contenedor y configurar un certificado SSL.
 
- Comparativa con alternativas
+### 5. Primer inicio de sesión
 
- vs Google Takeout / Outlook Export
- Mail-Archiver gana: Continuo, searchable, GUI intuitiva, migraciones. Takeout gana: Nativo, simple, una sola vez.
+- Usuario: `admin`
+- Contraseña: `change_me_securely` (la que definiste en el docker-compose)
+- **Cambiar inmediatamente** la contraseña por una segura tras el primer ingreso.
 
- vs Archivematica (Profesional)
- Mail-Archiver gana: Simple, dirigido email, searchable. Archivematica gana: Enterprise, múltiples formatos, compliance heavy.
+### 6. Configurar tu primera cuenta de email
 
- vs MailStore (Commercial)
- Mail-Archiver gana: Gratis, open source, self-hosted. MailStore gana: Más features, support profesional, integración Outlook.
+1. Inicia sesión en la interfaz web.
+2. Ve a *Mail Accounts* → *Add Account*.
+3. Selecciona tipo: IMAP.
+4. Completa los campos: email, host IMAP (ej. imap.gmail.com), puerto 993, usuario (tu email), contraseña (o app password si usas Gmail), zona horaria (Europe/Madrid), intervalo de sincronización (por defecto 1 hora).
+5. Guarda y espera a que se complete la primera sincronización.
 
- Mejor para: Usuarios que necesitan archivar, buscar, migrar emails sin vendor lock-in. Profesionales que manejan volumen. Compliance-requiring organizations.
+## 📦 docker-compose.yml
+
+```yaml
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: mailarchiver-db
+    restart: unless-stopped
+    environment:
+      - POSTGRES_DB=MailArchiver
+      - POSTGRES_USER=mailuser
+      - POSTGRES_PASSWORD=change_me_securely_32chars_min
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mailuser"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  mailarchiver:
+    image: s1t5/mailarchiver:latest
+    container_name: mailarchiver
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "5000:5000"
+    volumes:
+      - data-protection-keys:/app/data-protection-keys
+    environment:
+      - ConnectionStrings__DefaultConnection=Host=postgres;Database=MailArchiver;Username=mailuser;Password=change_me_securely_32chars_min
+      - Authentication__Username=admin
+      - Authentication__Password=change_me_securely
+      - TimeZone__DisplayTimeZoneId=Europe/Madrid
+      - Logging__LogLevel__Default=Information
+
+volumes:
+  postgres-data:
+  data-protection-keys:
+```
+
+## 📚 Más información
+
+Consulta el artículo original para una explicación detallada de las características de Mail-Archiver, comparativas con otras soluciones (Google Takeout, Outlook Export, Archivematica, MailStore) y ejemplos de uso.
+
+---
+
+⚠️ **Importante:** Mail-Archiver NO incluye HTTPS nativo. Siempre usa un reverse proxy (Caddy, Nginx) como frontal en producción. Nunca expongas el puerto 5000 directamente a internet.

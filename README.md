@@ -7,26 +7,7 @@ Mail-Archiver | Email Archiving | Docker
 
  Propuesta clave: Centraliza emails de múltiples cuentas en una BD local searchable. Sincronización automática. Retención policies (auto-delete después de X días). Migraciones sin pérdida. Búsqueda avanzada full-text. Multi-usuario con permisos granulares. Soporte IMAP, Microsoft 365 (MS Graph), y import mbox/EML. Auditoría completa (access logs).
 
- Características principales: Sincronización de múltiples cuentas (IMAP, M365, import). Búsqueda avanzada full-text en emails + attachments. Migraciones de mailbox preservando estructura de carpetas. Retención policies: auto-delete después de período configurable. Deduplicación de attachments. Soporte múltiples formatos: mbox, EML, ZIP. Restauración selectiva (restore emails a mailbox). Dark mode. Responsive design. Multi-usuario con RBAC. OpenID Connect soportado. Activity logging. Exportación de emails. .NET 8 backend confiable. PostgreSQL BD. Reverse proxy required para HTTPS (IMPORTANTE). MIT/open source. Documentación extensiva.
-
- Para usuarios profesionales: Centraliza tu email archive. Búsqueda instant. Libera espacio. Control total. Sin vendor lock-in.
-
- Características principales
-
- Multi-cuenta (IMAP, M365, Import)
- IMAP estándar, Microsoft 365 vía MS Graph, importa mbox/EML/ZIP.
-
- Búsqueda full-text avanzada
- Dentro de emails, attachments, metadatos. Sintaxis avanzada.
-
- Migraciones de mailbox
- Copia emails entre mailboxes. Preserva estructura carpetas.
-
- Retención policies
- Auto-delete desde servidor local después período configurable.
-
- Deduplicación attachments
- Reduce almacenamiento. Detecta duplicados (logos, firmas).
+ Características principales: Sincronización de múltiples cuentas (IMAP, M365, import). Búsqueda avanzada full-text en emails + attachments. Migraciones de mailbox preservando estructura carpetas. Retención policies: auto-delete después de período configurable. Deduplicación de attachments. Reduce almacenamiento. Detecta duplicados (logos, firmas).
 
  Sincronización checkpoint
  Resumible con rate limiting. Bandwidth tracking (2500MB/day limit detection).
@@ -92,7 +73,7 @@ docker compose logs -f mailarchiver
 
  2. Agregar primera cuenta de email (IMAP)
 
- Dashboard → \"Mail Accounts\" → \"Add Account\"
+ Dashboard → "Mail Accounts" → "Add Account"
  Tipo: IMAP
  Email: tu@email.com
  Host IMAP: imap.gmail.com (o tu proveedor)
@@ -101,7 +82,7 @@ docker compose logs -f mailarchiver
  Password: contraseña + app password (Gmail requiere)
  Timezone: Europa/Madrid
  Sync Interval: 1 hour (por defecto)
- Click \"Save\"
+ Click "Save"
  Mail-Archiver inicia sync automático
 
  3. Ver dashboard
@@ -111,7 +92,7 @@ docker compose logs -f mailarchiver
 
  4. Buscar emails
 
- Click \"Search\" en menú
+ Click "Search" en menú
  Busca por: from, to, subject, body
  Sintaxis avanzada: from:usuario@gmail.com subject:importante
  Resultados instantáneos (full-text indexed)
@@ -119,21 +100,21 @@ docker compose logs -f mailarchiver
  5. Exportar emails
 
  Selecciona emails de búsqueda
- Click \"Export\"
+ Click "Export"
  Formato: mbox, EML, ZIP
  Descarga archivo
 
  6. Migrar emails (entre mailboxes)
 
  Mail Accounts → select account source
- Click \"Migration Tools\"
+ Click "Migration Tools"
  Selecciona target mailbox (otra cuenta IMAP/M365)
  Mail-Archiver copia emails preservando carpetas
 
  7. Configurar retención (auto-delete)
 
  Mail Accounts → select account
- Retention Policy: \"Delete from server after N days\"
+ Retention Policy: "Delete from server after N days"
  Ej: 90 días. Después automáticamente borra de servidor original
  Copia local en Mail-Archiver persiste
 
@@ -147,7 +128,7 @@ docker compose logs -f mailarchiver
 
  Liberación de espacio: Gmail tiene límite 15GB free. Archiva emails antiguos, borra de servidor, libera espacio.
  Migraciones: Cambio de proveedor email. Mail-Archiver copia todo a nuevo servidor sin pérdida.
- Compliance/Legal: Retener emails años. Searchable. Auditable. Cumple regulaciones (GDPR, etc).
+ Compliance/Legal: Retener años. Searchable. Auditable. Cumple regulaciones (GDPR, etc).
  Consolidación multi-cuenta: 5 cuentas de email antiguas. Unifica en Mail-Archiver. Búsqueda centralizada.
  Backup profesional: Equipo empresarial. Backup emails críticos. Searchable offsite.
 
@@ -174,7 +155,7 @@ docker compose logs -f mailarchiver
 
 mkdir -p backups
 cp -r postgres-data backups/mailarchiver-backup-$(date +%Y%m%d-$H%M%S)/
-cp docker-compose.yml backups/mailarchiver-backup-$(date +%Y%m%d-%H%M%S)/
+cp docker-compose.yml backups/mailarchiver-backup-$(date +%Y%m%d-$H%M%S)/
 
 docker compose up -d
 

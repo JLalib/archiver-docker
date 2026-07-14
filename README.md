@@ -1,6 +1,4 @@
-# Archiver-Docker
-
-Repositorio con `docker-compose.yml` y `README.md` para desplegar Mail-Archiver en Docker (en Español).
+# Qué es Mail-Archiver
 
 ## ¿Qué es Mail-Archiver?
 
